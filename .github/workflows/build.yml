@@ -19,6 +19,7 @@
 name: Build libACModMenu.so
 
 on:
+ workflow_dispatch:
   push:
     branches: [ main, master ]
     tags:     [ 'v*.*.*' ]          # e.g. v1.0.0 triggers a release
