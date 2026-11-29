@@ -127,17 +127,21 @@ namespace IL2CPP {
             return false;
         }
 
-#define RESOLVE(fn, type) fn = reinterpret_cast<type>(Sym(#fn)); if(!fn){ LOGE("Missing: " #fn); }
-        RESOLVE(il2cpp_domain_get,                  il2cpp_domain_get_t)
-        RESOLVE(il2cpp_class_from_name,             il2cpp_class_from_name_t)
-        RESOLVE(il2cpp_class_get_method_from_name,  il2cpp_class_get_method_from_name_t)
-        RESOLVE(il2cpp_method_get_pointer,          il2cpp_method_get_pointer_t)
-        RESOLVE(il2cpp_object_new,                  il2cpp_object_new_t)
-        RESOLVE(il2cpp_string_new,                  il2cpp_string_new_t)
-        RESOLVE(il2cpp_resolve_icall,               il2cpp_resolve_icall_t)
-        RESOLVE(il2cpp_class_get_field_from_name,   il2cpp_class_get_field_from_name_t)
-        RESOLVE(il2cpp_field_get_value,             il2cpp_field_get_value_t)
-        RESOLVE(il2cpp_field_set_value,             il2cpp_field_set_value_t)
+#define RESOLVE(var, symbol, type) \
+    var = reinterpret_cast<type>(Sym(symbol)); \
+    if (!var) { LOGE("Missing: %s", symbol); }
+
+        RESOLVE(domain_get, "il2cpp_domain_get", il2cpp_domain_get_t)
+        RESOLVE(class_from_name, "il2cpp_class_from_name", il2cpp_class_from_name_t)
+        RESOLVE(get_method_from_name, "il2cpp_class_get_method_from_name", il2cpp_class_get_method_from_name_t)
+        RESOLVE(method_get_pointer, "il2cpp_method_get_pointer", il2cpp_method_get_pointer_t)
+        RESOLVE(object_new, "il2cpp_object_new", il2cpp_object_new_t)
+        RESOLVE(string_new, "il2cpp_string_new", il2cpp_string_new_t)
+        RESOLVE(resolve_icall, "il2cpp_resolve_icall", il2cpp_resolve_icall_t)
+        RESOLVE(get_field_from_name, "il2cpp_class_get_field_from_name", il2cpp_class_get_field_from_name_t)
+        RESOLVE(field_get_value, "il2cpp_field_get_value", il2cpp_field_get_value_t)
+        RESOLVE(field_set_value, "il2cpp_field_set_value", il2cpp_field_set_value_t)
+
 #undef RESOLVE
 
         bool ok = domain_get && class_from_name && get_method_from_name
