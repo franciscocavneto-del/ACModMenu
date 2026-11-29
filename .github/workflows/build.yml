@@ -84,6 +84,7 @@ jobs:
 
       # ── 6. Clone Dobby (optional, comment out if not needed) ─
       - name: Clone and build Dobby (arm64)
+        if: ${{ false }}
         run: |
           if [ ! -d "Dobby" ]; then
             git clone --depth=1 https://github.com/jmpews/Dobby Dobby
